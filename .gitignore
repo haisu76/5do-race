@@ -1,0 +1,64 @@
+# ===== 环境变量 / 密钥 =====
+# 真实环境变量文件一律不入库，仅保留模板（.env.example 及前端公开构建变量）
+.env
+.env.*
+!.env.example
+backend/.env
+deploy/.env
+*.pem
+*.key
+id_rsa*
+
+# ===== 数据库 / 备份 =====
+*.db
+*.db-*
+*.db.bak*
+*.sqlite
+*.sqlite3
+competition.db
+backups/
+backup_*.sql
+dump.sql
+*.dump
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== Node / 前端构建产物 =====
+node_modules/
+dist/
+.vite/
+.cache/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Trae 本地临时文件（含部署脚本、服务器口令、附件与截图） =====
+.trae/
+
+# ===== IDE / 操作系统 =====
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ===== 其他临时文件 =====
+*.bak
+*.tmp
+*.local

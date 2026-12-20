@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="a-title">
+  <title id="a-title">墨印 · 竞</title>
+  <!-- 纸底 -->
+  <rect width="512" height="512" rx="112" fill="#f4f1e8"/>
+  <!-- 立 · 点（印章红） -->
+  <circle cx="256" cy="72" r="30" fill="#a93226"/>
+  <!-- 立 · 上横 -->
+  <rect x="180" y="128" width="152" height="44" rx="10" fill="#23405e"/>
+  <!-- 立 · 下横 -->
+  <rect x="118" y="186" width="276" height="52" rx="12" fill="#23405e"/>
+  <!-- 兄 · 口 -->
+  <path fill="#23405e" fill-rule="evenodd" d="M194 256h124a18 18 0 0 1 18 18v84a18 18 0 0 1-18 18H194a18 18 0 0 1-18-18v-84a18 18 0 0 1 18-18Zm20 32h84v56h-84Z"/>
+  <!-- 兄 · 儿 -->
+  <path d="M202 400 154 448" stroke="#23405e" stroke-width="52" stroke-linecap="round"/>
+  <path d="M310 400 358 448" stroke="#23405e" stroke-width="52" stroke-linecap="round"/>
+</svg>

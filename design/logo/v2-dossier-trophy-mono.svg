@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="v2-mono-title v2-mono-desc">
+  <title id="v2-mono-title">档案袋与奖杯 · 单色</title>
+  <desc id="v2-mono-desc">深墨蓝单色版：封口为镂空 V 形槽，右下折角以缺角表达，奖杯与袋体连成一整块剪影。</desc>
+
+  <!-- 单色：整体只有一个色值，换色 / 反白只需替换本组 fill -->
+  <g fill="#23405e">
+    <!-- 袋体：外轮廓 + 镂空 V 形封口槽（evenodd 挖空） -->
+    <path fill-rule="evenodd" d="M96 288H416V368L304 448H120A24 24 0 0 1 96 424Z M96 288L256 352L416 288V320L256 384L96 320Z"/>
+    <!-- 奖杯 -->
+    <rect x="160" y="80" width="192" height="32" rx="8"/>
+    <path d="M180 112C180 164 198 200 216 224H296C314 200 332 164 332 112Z"/>
+    <rect x="240" y="224" width="32" height="32"/>
+    <path d="M192 256H320L328 288H184Z"/>
+  </g>
+</svg>

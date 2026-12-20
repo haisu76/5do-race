@@ -1,0 +1,31 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+
+# Database
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+
+# Config & Validation
+pydantic==2.10.3
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# HTTP client (for competition search service)
+httpx==0.28.1
+
+# Scheduled auto search
+apscheduler==3.10.4
+
+# Utilities
+email-validator==2.2.0
+openpyxl==3.1.5
+
+# 智能导入：PDF 正文抽取（纯 Python，无需额外系统依赖）
+pypdf>=5.1.0,<7.0.0

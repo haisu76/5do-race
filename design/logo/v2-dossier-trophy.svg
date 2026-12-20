@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="v2-title v2-desc">
+  <title id="v2-title">档案袋与奖杯</title>
+  <desc id="v2-desc">暖纸底上一只深墨蓝档案袋：纸色 V 形折封口、右下黄铜折角，一支印章红奖杯从袋口立起。</desc>
+
+  <defs>
+    <!-- V 形封口导带裁进袋体内，保证上角干净 -->
+    <clipPath id="v2-body-clip">
+      <path d="M96 288H416V368L304 448H120A24 24 0 0 1 96 424Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 暖纸底 -->
+  <rect width="512" height="512" rx="112" fill="#f4f1e8"/>
+
+  <!-- 档案袋袋体：右下斜切，留给折角 -->
+  <path fill="#23405e" d="M96 288H416V368L304 448H120A24 24 0 0 1 96 424Z"/>
+
+  <!-- 折封口：纸色 V 形导带（袋内衬纸，同时是封口折痕） -->
+  <g clip-path="url(#v2-body-clip)">
+    <path fill="#f4f1e8" d="M96 288L256 352L416 288V320L256 384L96 320Z"/>
+  </g>
+
+  <!-- 折角（黄铜） -->
+  <path fill="#9c7a34" d="M416 368V424A24 24 0 0 1 392 448H304Z"/>
+
+  <!-- 奖杯：杯口 / 杯身 / 杯颈 / 底座，底座压在袋口上 -->
+  <g fill="#a93226">
+    <rect x="160" y="80" width="192" height="32" rx="8"/>
+    <path d="M180 112C180 164 198 200 216 224H296C314 200 332 164 332 112Z"/>
+    <rect x="240" y="224" width="32" height="32"/>
+    <path d="M192 256H320L328 288H184Z"/>
+  </g>
+</svg>

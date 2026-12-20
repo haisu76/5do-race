@@ -1,0 +1,83 @@
+# SearXNG 配置：为自动搜索提供真实搜索数据源（无需付费 API Key）
+# 官方文档：https://docs.searxng.org/
+use_default_settings: true
+
+server:
+  # 请改为随机字符串（至少 32 位）；真实密钥不要提交到仓库
+  # 生成方式：python -c "import secrets; print(secrets.token_hex(32))"
+  # 部署时用生成的密钥替换本行，或给容器传 SEARXNG_SECRET 环境变量覆盖
+  secret_key: "please-change-this-searxng-secret-key-32chars"
+  limiter: false
+  image_proxy: false
+  method: "GET"
+  public_instance: false
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json
+
+outgoing:
+  # 这台服务器出网到国内搜索引擎存在 4s 级别耗时，默认 3s 容易误杀
+  request_timeout: 10.0
+  max_request_timeout: 20.0
+  pool_connections: 100
+  pool_maxsize: 20
+  enable_http2: true
+
+# ---------------------------------------------------------------------------
+# 引擎可用性实测结论（2026-12，生产服务器与 searxng 容器内实测）
+#   可用：cn.bing.com / www.bing.com（真实结果）、www.so.com（360 搜索，真实结果）
+#   不稳定：quark.sm.cn（少量请求后返回 Alibaba X5SEC 验证码，已关闭）
+#   不可用：duckduckgo（DNS 被污染 + 连接超时）、google（连接被重置）、
+#           brave / qwant / mojeek / yahoo / startpage（超时或验证码）、
+#           yandex（验证码跳转）
+#   反爬拦截：baidu（安全验证码页）、sogou（验证码页）
+# ---------------------------------------------------------------------------
+engines:
+  # 可用引擎：显式打开（SearXNG 默认未启用）
+  - name: bing
+    disabled: false
+    base_url: https://cn.bing.com
+    timeout: 10.0
+
+  - name: 360search
+    disabled: false
+    timeout: 12.0
+
+  - name: quark
+    disabled: true
+    timeout: 12.0
+
+  # 以下引擎在本网络不可达/被反爬，显式关闭，避免每次查询都等到超时
+  - name: duckduckgo
+    disabled: true
+  - name: duckduckgo images
+    disabled: true
+  - name: duckduckgo videos
+    disabled: true
+  - name: duckduckgo news
+    disabled: true
+  - name: google
+    disabled: true
+  - name: google news
+    disabled: true
+  - name: google videos
+    disabled: true
+  - name: google cse
+    disabled: true
+  - name: google cse images
+    disabled: true
+  - name: google scholar
+    disabled: true
+  - name: brave.images
+    disabled: true
+  - name: brave.videos
+    disabled: true
+  - name: brave.news
+    disabled: true
+  - name: baidu
+    disabled: true
+  - name: sogou
+    disabled: true

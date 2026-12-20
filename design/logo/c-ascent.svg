@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="c-title">
+  <title id="c-title">进阶 · 卷册</title>
+  <!-- 纸底 -->
+  <rect width="512" height="512" rx="112" fill="#f4f1e8"/>
+  <!-- 书架（黄铜） -->
+  <rect x="80" y="398" width="352" height="40" rx="20" fill="#9c7a34"/>
+  <!-- 三册卷宗，逐册升高 -->
+  <rect x="110" y="268" width="82" height="140" rx="18" fill="#23405e"/>
+  <rect x="212" y="216" width="82" height="192" rx="18" fill="#23405e"/>
+  <rect x="314" y="172" width="82" height="236" rx="18" fill="#23405e"/>
+  <!-- 最高一册的钤记 -->
+  <rect x="314" y="100" width="82" height="76" rx="18" fill="#a93226"/>
+</svg>

@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: competition-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: competition_db
+      POSTGRES_USER: competition
+      POSTGRES_PASSWORD: competition123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U competition -d competition_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-net
+
+  backend:
+    build: ../backend
+    container_name: competition-backend
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://competition:competition123@postgres:5432/competition_db
+      # 自动搜索数据源：容器内 SearXNG 地址（无需付费 API Key）
+      SEARCH_PROVIDER: searxng
+      SEARCH_API_URL: http://searxng:8080
+      # 数据库备份文件持久化目录（对应下方 backup_data 数据卷）
+      BACKUP_DIR: /app/backups
+    volumes:
+      - backup_data:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-net
+    # 内部通信 - 不暴露端口
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: competition-searxng
+    restart: unless-stopped
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    networks:
+      - app-net
+    # 仅集群内部访问，不暴露端口
+
+  frontend:
+    build: ../frontend
+    container_name: competition-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  # 数据库备份文件，重建容器后仍然保留
+  backup_data:

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="b-title">
+  <title id="b-title">卷宗 · 档号</title>
+  <!-- 墨蓝底 -->
+  <rect width="512" height="512" rx="112" fill="#23405e"/>
+  <!-- 卷标（黄铜） -->
+  <path fill="#9c7a34" d="M126 138h92a30 30 0 0 1 30 30v52H96v-52a30 30 0 0 1 30-30Z"/>
+  <!-- 卷宗封面（纸） -->
+  <path fill="#f4f1e8" d="M96 196h290a30 30 0 0 1 30 30v180a30 30 0 0 1-30 30H126a30 30 0 0 1-30-30Z"/>
+  <!-- 档号 -->
+  <rect x="132" y="258" width="120" height="36" rx="18" fill="#23405e"/>
+  <!-- 钤记 -->
+  <rect x="294" y="296" width="92" height="92" rx="22" fill="#a93226"/>
+</svg>
